@@ -71,7 +71,7 @@ all 104,897 rows of the four official test sets. Joblib files remain an internal
 
 ## D010: Installable package with loose dependency bounds (Phase 13)
 
-The distribution `aeroguard-ml` ships the models and samples and declares minimum versions only
+The distribution `aeroguard` ships the models and samples and declares minimum versions only
 (numpy 1.26, pandas 2.2, scikit-learn 1.6, torch 2.4), so it installs on Google Colab without
 replacing preinstalled libraries. The minimums were tested with the installed wheel in a second
 environment. scikit-learn 1.6 is required by the engine-grouped shuffled folds used in training.

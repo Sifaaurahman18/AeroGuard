@@ -1,4 +1,4 @@
-"""AeroGuard ML: Remaining Useful Life prediction on the NASA C-MAPSS dataset.
+"""AeroGuard: Remaining Useful Life prediction on the NASA C-MAPSS dataset.
 
 Quick start::
 

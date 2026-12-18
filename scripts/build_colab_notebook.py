@@ -22,7 +22,7 @@ COLAB_URL = (
 )
 
 INTRO = f"""\
-# AeroGuard ML: Remaining Useful Life prediction
+# AeroGuard: Remaining Useful Life prediction
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)]({COLAB_URL})
 
@@ -39,7 +39,7 @@ INSTALL = f"""\
 import importlib.util
 
 if importlib.util.find_spec("aeroguard") is None:
-    %pip install -q "aeroguard-ml[plot] @ git+{REPO}.git\""""
+    %pip install -q "aeroguard[plot] @ git+{REPO}.git\""""
 
 LOAD = """\
 import aeroguard

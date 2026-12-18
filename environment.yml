@@ -1,4 +1,4 @@
-# AeroGuard ML: conda environment (conda-forge only, CPU-only, macOS x86_64 tested)
+# AeroGuard: conda environment (conda-forge only, CPU-only, macOS x86_64 tested)
 # Create: conda env create -f environment.yml
 # Packages are added phase by phase; see docs/decisions.md.
 name: aeroguard

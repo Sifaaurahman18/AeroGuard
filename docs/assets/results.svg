@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Test RMSE of the compared models on FD001">
+<title>Test RMSE of the compared models on FD001</title>
+<style>
+text { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #eef6ff; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.muted { fill: #8ba3c2; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+.bar { transform-box: fill-box; transform-origin: left; animation: grow 8s ease-out infinite both; }
+@keyframes grow { 0% { transform: scaleX(0); } 22%, 100% { transform: scaleX(1); } }
+</style>
+<rect width="1200" height="340" rx="18" fill="#071426"/>
+<text x="40" y="42" font-size="17" font-weight="600">FD001 official test set · RMSE in cycles (lower is better)</text><text x="260" y="87" font-size="14" text-anchor="end">LSTM ensemble (deployed)</text><rect class="bar" style="animation-delay:0.00s" x="276" y="68" width="552.4" height="28" rx="5" fill="#38d6ee"/><text x="838.4" y="87" font-size="14" class="mono">13.12</text><text x="260" y="129" font-size="14" text-anchor="end">LSTM, single seed</text><rect class="bar" style="animation-delay:0.15s" x="276" y="110" width="599.9" height="28" rx="5" fill="#2f7fa8"/><text x="885.9" y="129" font-size="14" class="mono">14.25</text><text x="260" y="171" font-size="14" text-anchor="end">SVR</text><rect class="bar" style="animation-delay:0.30s" x="276" y="152" width="693.4" height="28" rx="5" fill="#2f7fa8"/><text x="979.4" y="171" font-size="14" class="mono">16.47</text><text x="260" y="213" font-size="14" text-anchor="end">XGBoost</text><rect class="bar" style="animation-delay:0.45s" x="276" y="194" width="697.6" height="28" rx="5" fill="#2f7fa8"/><text x="983.6" y="213" font-size="14" class="mono">16.57</text><text x="260" y="255" font-size="14" text-anchor="end">Random forest</text><rect class="bar" style="animation-delay:0.60s" x="276" y="236" width="710.6" height="28" rx="5" fill="#2f7fa8"/><text x="996.6" y="255" font-size="14" class="mono">16.88</text><text x="260" y="297" font-size="14" text-anchor="end">Linear regression</text><rect class="bar" style="animation-delay:0.75s" x="276" y="278" width="793.9" height="28" rx="5" fill="#2f7fa8"/><text x="1079.9" y="297" font-size="14" class="mono">18.86</text>
+</svg>

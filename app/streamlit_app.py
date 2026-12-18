@@ -17,7 +17,7 @@ REGIME_LABELS = {
     "multi_condition": "Six operating conditions",
 }
 
-st.set_page_config(page_title="AeroGuard ML", layout="wide")
+st.set_page_config(page_title="AeroGuard", layout="wide")
 
 
 @st.cache_resource
@@ -32,7 +32,7 @@ def parse(content: bytes, name: str) -> pd.DataFrame:
     return read_observations(content, name)
 
 
-st.title("AeroGuard ML")
+st.title("AeroGuard")
 st.caption("Remaining Useful Life prediction for turbofan engines, with prediction intervals")
 st.warning(DISCLAIMER)
 

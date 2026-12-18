@@ -66,7 +66,7 @@ def get_service() -> AeroGuardService:
 Service = Annotated[AeroGuardService, Depends(get_service)]
 Regime = Literal["auto", "single_condition", "multi_condition"]
 
-app = FastAPI(title="AeroGuard ML", version=__version__, description=DISCLAIMER)
+app = FastAPI(title="AeroGuard", version=__version__, description=DISCLAIMER)
 
 
 def run(service: AeroGuardService, frame: pd.DataFrame, regime: str) -> PredictResponse:

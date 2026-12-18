@@ -1,0 +1,260 @@
+{
+  "format_version": 1,
+  "architecture": "lstm_ensemble",
+  "members": [
+    {
+      "columns": [
+        "cycle",
+        "setting_1",
+        "setting_2",
+        "sensor_2",
+        "sensor_3",
+        "sensor_4",
+        "sensor_6",
+        "sensor_7",
+        "sensor_8",
+        "sensor_9",
+        "sensor_10",
+        "sensor_11",
+        "sensor_12",
+        "sensor_13",
+        "sensor_14",
+        "sensor_15",
+        "sensor_17",
+        "sensor_20",
+        "sensor_21"
+      ],
+      "n_conditions": 1,
+      "window": 50,
+      "hidden": 32,
+      "dropout": 0.2,
+      "cap": 125,
+      "seed": 42,
+      "target_scale": 125.0
+    },
+    {
+      "columns": [
+        "cycle",
+        "setting_1",
+        "setting_2",
+        "sensor_2",
+        "sensor_3",
+        "sensor_4",
+        "sensor_6",
+        "sensor_7",
+        "sensor_8",
+        "sensor_9",
+        "sensor_10",
+        "sensor_11",
+        "sensor_12",
+        "sensor_13",
+        "sensor_14",
+        "sensor_15",
+        "sensor_17",
+        "sensor_20",
+        "sensor_21"
+      ],
+      "n_conditions": 1,
+      "window": 50,
+      "hidden": 32,
+      "dropout": 0.2,
+      "cap": 125,
+      "seed": 1,
+      "target_scale": 125.0
+    },
+    {
+      "columns": [
+        "cycle",
+        "setting_1",
+        "setting_2",
+        "sensor_2",
+        "sensor_3",
+        "sensor_4",
+        "sensor_6",
+        "sensor_7",
+        "sensor_8",
+        "sensor_9",
+        "sensor_10",
+        "sensor_11",
+        "sensor_12",
+        "sensor_13",
+        "sensor_14",
+        "sensor_15",
+        "sensor_17",
+        "sensor_20",
+        "sensor_21"
+      ],
+      "n_conditions": 1,
+      "window": 50,
+      "hidden": 32,
+      "dropout": 0.2,
+      "cap": 125,
+      "seed": 2,
+      "target_scale": 125.0
+    },
+    {
+      "columns": [
+        "cycle",
+        "setting_1",
+        "setting_2",
+        "sensor_2",
+        "sensor_3",
+        "sensor_4",
+        "sensor_6",
+        "sensor_7",
+        "sensor_8",
+        "sensor_9",
+        "sensor_10",
+        "sensor_11",
+        "sensor_12",
+        "sensor_13",
+        "sensor_14",
+        "sensor_15",
+        "sensor_17",
+        "sensor_20",
+        "sensor_21"
+      ],
+      "n_conditions": 1,
+      "window": 50,
+      "hidden": 32,
+      "dropout": 0.2,
+      "cap": 125,
+      "seed": 3,
+      "target_scale": 125.0
+    },
+    {
+      "columns": [
+        "cycle",
+        "setting_1",
+        "setting_2",
+        "sensor_2",
+        "sensor_3",
+        "sensor_4",
+        "sensor_6",
+        "sensor_7",
+        "sensor_8",
+        "sensor_9",
+        "sensor_10",
+        "sensor_11",
+        "sensor_12",
+        "sensor_13",
+        "sensor_14",
+        "sensor_15",
+        "sensor_17",
+        "sensor_20",
+        "sensor_21"
+      ],
+      "n_conditions": 1,
+      "window": 50,
+      "hidden": 32,
+      "dropout": 0.2,
+      "cap": 125,
+      "seed": 4,
+      "target_scale": 125.0
+    }
+  ],
+  "interval": {
+    "alpha": 0.1,
+    "edges": [
+      50.0,
+      100.0
+    ]
+  },
+  "sensor_columns": [
+    "sensor_1",
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_5",
+    "sensor_6",
+    "sensor_7",
+    "sensor_8",
+    "sensor_9",
+    "sensor_10",
+    "sensor_11",
+    "sensor_12",
+    "sensor_13",
+    "sensor_14",
+    "sensor_15",
+    "sensor_16",
+    "sensor_17",
+    "sensor_18",
+    "sensor_19",
+    "sensor_20",
+    "sensor_21"
+  ],
+  "metadata": {
+    "name": "aeroguard_single_condition",
+    "version": "0.1.0",
+    "created": "2026-12-17",
+    "regime": "single_condition",
+    "trained_on": [
+      "C-MAPSS train_FD001",
+      "C-MAPSS train_FD003"
+    ],
+    "model": "LSTM ensemble (5 seeds)",
+    "config": {
+      "hidden": 32,
+      "window": 50,
+      "cap": 125
+    },
+    "seeds": [
+      42,
+      1,
+      2,
+      3,
+      4
+    ],
+    "interval_nominal_coverage": 0.9,
+    "interval_method": "asymmetric split conformal, 3 predicted-RUL bins",
+    "interval_held_out_engines": {
+      "cv_picp": 0.889,
+      "cv_mpiw": 96.581
+    },
+    "early_life_threshold": 100.0,
+    "cv": {
+      "FD001": {
+        "mae": 10.322,
+        "rmse": 14.036,
+        "nasa_score": 2793.039,
+        "nasa_per_100": 328.207
+      },
+      "FD003": {
+        "mae": 10.365,
+        "rmse": 14.55,
+        "nasa_score": 2883.21,
+        "nasa_per_100": 377.878
+      }
+    },
+    "official_test": {
+      "FD001": {
+        "mae": 9.723,
+        "rmse": 13.119,
+        "nasa_score": 248.07,
+        "nasa_per_100": 248.07,
+        "test_picp": 0.96,
+        "test_mpiw": 89.593,
+        "cv_picp": 0.889,
+        "cv_mpiw": 96.581
+      },
+      "FD003": {
+        "mae": 9.018,
+        "rmse": 13.087,
+        "nasa_score": 342.224,
+        "nasa_per_100": 342.224,
+        "test_picp": 0.94,
+        "test_mpiw": 89.933,
+        "cv_picp": 0.889,
+        "cv_mpiw": 96.581
+      }
+    },
+    "environment": {
+      "python": "3.12.16",
+      "torch": "2.15.0",
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2"
+    },
+    "disclaimer": "Trained on simulated NASA C-MAPSS data. Research and education only; not for real maintenance decisions."
+  }
+}

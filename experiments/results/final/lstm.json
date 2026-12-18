@@ -1,0 +1,15 @@
+{
+  "run": "lstm",
+  "model": "lstm",
+  "config": "{\"hidden\": 32, \"window\": 50, \"cap\": 125}",
+  "n_features": 18.0,
+  "cv_mae": 12.223134128028008,
+  "cv_rmse": 16.509739434842615,
+  "cv_rmse_fold_std": 1.9224225681851064,
+  "test_mae": 10.317863135337829,
+  "test_rmse": 14.248101702321371,
+  "test_nasa_score": 305.12852963833325,
+  "train_seconds": 52.74832278099893,
+  "predict_seconds_100_engines": 0.4370008580008289,
+  "model_size_mb": 0.027693
+}

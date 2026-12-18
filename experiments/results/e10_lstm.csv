@@ -1,0 +1,5 @@
+run,model,params,mae,rmse,nasa_score,nasa_per_100,rmse_all_cuts,rmse_fold_std,rmse_all_rows,fit_seconds
+"lstm {'hidden': 32, 'window': 30, 'cap': 125}",lstm,"{""hidden"": 32, ""window"": 30, ""cap"": 125}",13.5639,18.1423,6517.4132,767.6576,36.2265,1.9170,47.7423,16.4592
+"lstm {'hidden': 64, 'window': 30, 'cap': 125}",lstm,"{""hidden"": 64, ""window"": 30, ""cap"": 125}",13.5889,18.4563,6603.1972,777.7617,35.8675,1.8167,47.5914,56.6720
+"lstm {'hidden': 32, 'window': 50, 'cap': 125}",lstm,"{""hidden"": 32, ""window"": 50, ""cap"": 125}",12.2231,16.5097,4484.8610,528.2522,34.9645,1.9224,46.5872,66.2816
+"lstm {'hidden': 32, 'window': 30, 'cap': None}",lstm,"{""hidden"": 32, ""window"": 30, ""cap"": null}",20.4154,26.6352,58918.5368,6939.7570,33.9532,2.6409,37.7751,20.4672

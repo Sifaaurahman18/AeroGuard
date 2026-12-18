@@ -1,0 +1,15 @@
+{
+  "run": "mean_baseline",
+  "model": "mean_baseline",
+  "config": "{\"params\": {}, \"cap\": 125, \"feature_set\": \"raw\", \"top_k\": null}",
+  "n_features": 18.0,
+  "cv_mae": 36.91324907490162,
+  "cv_rmse": 43.198121555448104,
+  "cv_rmse_fold_std": 1.5929965157698516,
+  "test_mae": 35.9,
+  "test_rmse": 43.06703554245684,
+  "test_nasa_score": 33629.230598368384,
+  "train_seconds": 0.2835460559999774,
+  "predict_seconds_100_engines": 0.1619531040014408,
+  "model_size_mb": 0.001426
+}

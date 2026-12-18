@@ -1,0 +1,4 @@
+run,model,cap,feature_set,top_k,params,mae,rmse,nasa_score,nasa_per_100,rmse_all_cuts,rmse_fold_std,rmse_all_rows,fit_seconds
+xgboost feature_set=raw,xgboost,115,raw,,"{""max_depth"": 2, ""learning_rate"": 0.05, ""n_estimators"": 500}",15.7261,20.3279,7751.0358,912.9606,39.4751,1.3606,51.9627,2.5729
+xgboost feature_set=rolling,xgboost,115,rolling,,"{""max_depth"": 2, ""learning_rate"": 0.05, ""n_estimators"": 500}",14.7737,18.9813,5811.2625,684.4832,39.0316,1.2911,51.5577,4.8122
+xgboost feature_set=trend,xgboost,115,trend,,"{""max_depth"": 2, ""learning_rate"": 0.05, ""n_estimators"": 500}",14.4242,18.4865,5360.2815,631.3641,38.8053,1.1634,51.3706,14.3470

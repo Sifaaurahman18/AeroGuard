@@ -1,0 +1,5 @@
+run,model,cap,feature_set,top_k,params,mae,rmse,nasa_score,nasa_per_100,rmse_all_cuts,rmse_fold_std,rmse_all_rows,fit_seconds
+"random_forest {'min_samples_leaf': 5, 'max_features': 'sqrt'}",random_forest,125,raw,,"{""min_samples_leaf"": 5, ""max_features"": ""sqrt""}",15.6559,20.2405,9416.0145,1109.0712,37.3451,1.1231,48.5790,24.0536
+"random_forest {'min_samples_leaf': 5, 'max_features': 0.5}",random_forest,125,raw,,"{""min_samples_leaf"": 5, ""max_features"": 0.5}",15.6029,20.3708,9946.5125,1171.5562,37.4075,1.0855,48.3906,33.1907
+"random_forest {'min_samples_leaf': 30, 'max_features': 'sqrt'}",random_forest,125,raw,,"{""min_samples_leaf"": 30, ""max_features"": ""sqrt""}",15.9370,20.4107,9402.8017,1107.5149,37.5200,1.0857,48.7758,11.0384
+"random_forest {'min_samples_leaf': 30, 'max_features': 0.5}",random_forest,125,raw,,"{""min_samples_leaf"": 30, ""max_features"": 0.5}",15.7180,20.4136,9454.3062,1113.5814,37.4602,1.0183,48.3991,21.0351

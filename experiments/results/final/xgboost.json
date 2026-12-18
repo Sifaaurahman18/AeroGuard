@@ -1,0 +1,15 @@
+{
+  "run": "xgboost",
+  "model": "xgboost",
+  "config": "{\"params\": {\"max_depth\": 2, \"learning_rate\": 0.05, \"n_estimators\": 500}, \"cap\": 115, \"feature_set\": \"trend\", \"top_k\": null}",
+  "n_features": 78.0,
+  "cv_mae": 14.424163111668733,
+  "cv_rmse": 18.486487119278866,
+  "cv_rmse_fold_std": 1.1634218719099099,
+  "test_mae": 12.355082530975341,
+  "test_rmse": 16.568535942190046,
+  "test_nasa_score": 388.29951337872615,
+  "train_seconds": 11.00876169500043,
+  "predict_seconds_100_engines": 1.139002297000843,
+  "model_size_mb": 0.060528
+}

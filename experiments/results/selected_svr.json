@@ -1,0 +1,11 @@
+{
+  "params": {
+    "C": 50.0,
+    "epsilon": 10.0,
+    "gamma": "scale"
+  },
+  "cap": 115,
+  "feature_set": "trend",
+  "top_k": 40,
+  "cv_rmse": 18.90651684060681
+}

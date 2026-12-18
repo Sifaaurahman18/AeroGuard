@@ -1,0 +1,5 @@
+run,model,cap,feature_set,top_k,params,mae,rmse,nasa_score,nasa_per_100,rmse_all_cuts,rmse_fold_std,rmse_all_rows,fit_seconds
+xgboost top_k=None,xgboost,115,trend,,"{""max_depth"": 2, ""learning_rate"": 0.05, ""n_estimators"": 500}",14.4242,18.4865,5360.2815,631.3641,38.8053,1.1634,51.3706,9.7233
+xgboost top_k=10,xgboost,115,trend,10.0000,"{""max_depth"": 2, ""learning_rate"": 0.05, ""n_estimators"": 500}",17.6858,21.8642,8720.3927,1027.1369,40.6313,1.7742,53.0524,4.5305
+xgboost top_k=20,xgboost,115,trend,20.0000,"{""max_depth"": 2, ""learning_rate"": 0.05, ""n_estimators"": 500}",16.6922,20.7712,7231.2536,851.7378,40.0493,1.4813,52.4492,4.2387
+xgboost top_k=40,xgboost,115,trend,40.0000,"{""max_depth"": 2, ""learning_rate"": 0.05, ""n_estimators"": 500}",14.4601,18.6335,5380.5344,633.7496,38.7573,1.1503,51.4660,8.7967

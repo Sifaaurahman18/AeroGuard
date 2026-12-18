@@ -1,0 +1,3 @@
+run,regime,training,seed,validated_on,config,mae,rmse,nasa_score,nasa_per_100
+single_condition pooled seed 42 on FD001,single_condition,pooled,42,FD001,"{""hidden"": 32, ""window"": 50, ""cap"": 125}",10.9069,14.9351,3650.0083,428.9081
+single_condition pooled seed 42 on FD003,single_condition,pooled,42,FD003,"{""hidden"": 32, ""window"": 50, ""cap"": 125}",10.7817,14.8979,3163.4092,414.6015

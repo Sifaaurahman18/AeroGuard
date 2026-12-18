@@ -1,0 +1,28 @@
+# AeroGuard ML: conda environment (conda-forge only, CPU-only, macOS x86_64 tested)
+# Create: conda env create -f environment.yml
+# Packages are added phase by phase; see docs/decisions.md.
+name: aeroguard
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.5
+  - pandas=3.1
+  - scipy=1.18
+  - matplotlib=3.11
+  - seaborn=0.13
+  - ipykernel
+  - nbclient
+  - nbformat
+  - scikit-learn=1.10
+  - xgboost=3.4
+  - pytorch=2.15
+  - shap=0.54
+  - mlflow=3.18
+  - fastapi=0.168
+  - uvicorn=0.58
+  - python-multipart
+  - httpx
+  - streamlit=1.68
+  - pytest=9.2
+  - ruff=0.17

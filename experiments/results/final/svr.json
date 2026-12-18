@@ -1,0 +1,15 @@
+{
+  "run": "svr",
+  "model": "svr",
+  "config": "{\"params\": {\"C\": 50.0, \"epsilon\": 10.0, \"gamma\": \"scale\"}, \"cap\": 115, \"feature_set\": \"trend\", \"top_k\": 40}",
+  "n_features": 40.0,
+  "cv_mae": 14.836999767005024,
+  "cv_rmse": 18.90651684060681,
+  "cv_rmse_fold_std": 0.9008601661674127,
+  "test_mae": 12.298000093535528,
+  "test_rmse": 16.46824512794904,
+  "test_nasa_score": 356.42722465628276,
+  "train_seconds": 6.842942944000242,
+  "predict_seconds_100_engines": 19.240443835000406,
+  "model_size_mb": 0.457351
+}

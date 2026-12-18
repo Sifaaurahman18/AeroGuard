@@ -1,0 +1,15 @@
+{
+  "run": "linear",
+  "model": "linear",
+  "config": "{\"params\": {}, \"cap\": 115, \"feature_set\": \"trend\", \"top_k\": null}",
+  "n_features": 78.0,
+  "cv_mae": 16.46725561787615,
+  "cv_rmse": 20.231618298193037,
+  "cv_rmse_fold_std": 1.0541006710486671,
+  "test_mae": 14.866539466637075,
+  "test_rmse": 18.856019773366093,
+  "test_nasa_score": 508.55087343943273,
+  "train_seconds": 3.9328038189996732,
+  "predict_seconds_100_engines": 1.148381815999528,
+  "model_size_mb": 0.004431
+}

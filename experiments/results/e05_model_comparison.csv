@@ -1,0 +1,5 @@
+run,model,cap,feature_set,top_k,params,mae,rmse,nasa_score,nasa_per_100,rmse_all_cuts,rmse_fold_std,rmse_all_rows,fit_seconds
+linear,linear,125,raw,,{},18.9037,23.0800,10585.3977,1246.8077,39.2565,1.4431,49.5444,0.2889
+random_forest,random_forest,125,raw,,{},15.6029,20.3708,9946.5125,1171.5562,37.4075,1.0855,48.3906,30.1128
+xgboost,xgboost,125,raw,,{},15.6152,20.4754,10070.2846,1186.1348,37.3760,1.3989,48.2404,4.6123
+svr,svr,125,raw,,{},16.4322,21.2339,12156.7920,1431.8954,37.4293,1.5808,48.2078,5.4894

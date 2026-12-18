@@ -1,0 +1,15 @@
+{
+  "run": "random_forest",
+  "model": "random_forest",
+  "config": "{\"params\": {\"min_samples_leaf\": 5, \"max_features\": \"sqrt\"}, \"cap\": 115, \"feature_set\": \"trend\", \"top_k\": null}",
+  "n_features": 78.0,
+  "cv_mae": 14.817815563685254,
+  "cv_rmse": 18.96345624520365,
+  "cv_rmse_fold_std": 1.7475401054362225,
+  "test_mae": 12.49998107897991,
+  "test_rmse": 16.877175221484666,
+  "test_nasa_score": 395.7957084000696,
+  "train_seconds": 25.12284065899985,
+  "predict_seconds_100_engines": 1.1223235439993005,
+  "model_size_mb": 7.037073
+}

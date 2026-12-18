@@ -1,0 +1,3 @@
+run,regime,subset,cv_mae,cv_rmse,cv_nasa_score,cv_nasa_per_100,test_mae,test_rmse,test_nasa_score,test_nasa_per_100,test_picp,test_mpiw,cv_picp,cv_mpiw,train_seconds
+multi_condition on FD002,multi_condition,FD002,11.6763,15.7714,10126.5226,456.5610,15.6786,24.7110,6552.1363,2529.7823,0.9344,88.9368,0.9141,99.7187,
+multi_condition on FD004,multi_condition,FD004,11.0679,15.2623,7451.9199,398.9250,16.1336,24.3238,3785.3486,1526.3502,0.9435,90.6426,0.9141,99.7187,

@@ -1,0 +1,11 @@
+{
+  "params": {
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "n_estimators": 500
+  },
+  "cap": 115,
+  "feature_set": "trend",
+  "top_k": null,
+  "cv_rmse": 18.486487119278866
+}

@@ -1,0 +1,7 @@
+{
+  "params": {},
+  "cap": 115,
+  "feature_set": "trend",
+  "top_k": null,
+  "cv_rmse": 20.231618298193037
+}

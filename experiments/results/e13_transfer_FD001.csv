@@ -1,0 +1,8 @@
+run,model,source,target,normalization,mae,rmse,nasa_score,nasa_per_100
+FD001->FD001 source_statistics,lstm,FD001,FD001,source_statistics,10.3179,14.2481,305.1285,305.1285
+FD001->FD002 source_statistics,lstm,FD001,FD002,source_statistics,36.2547,46.3245,115390.7020,44552.3946
+FD001->FD002 target_statistics,lstm,FD001,FD002,target_statistics,48.0539,61.5308,809898.5659,312702.1490
+FD001->FD003 source_statistics,lstm,FD001,FD003,source_statistics,31.5886,47.8001,185070.6259,185070.6259
+FD001->FD003 target_statistics,lstm,FD001,FD003,target_statistics,23.4988,31.6053,17011.0493,17011.0493
+FD001->FD004 source_statistics,lstm,FD001,FD004,source_statistics,46.3240,57.2257,1097268.1429,442446.8318
+FD001->FD004 target_statistics,lstm,FD001,FD004,target_statistics,52.7238,66.1179,907610.6593,365972.0400

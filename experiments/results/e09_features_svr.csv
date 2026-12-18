@@ -1,0 +1,4 @@
+run,model,cap,feature_set,top_k,params,mae,rmse,nasa_score,nasa_per_100,rmse_all_cuts,rmse_fold_std,rmse_all_rows,fit_seconds
+svr feature_set=raw,svr,115,raw,,"{""C"": 50.0, ""epsilon"": 10.0, ""gamma"": ""scale""}",16.4071,20.7917,8403.3306,989.7916,40.5083,1.3868,53.0522,1.8507
+svr feature_set=rolling,svr,115,rolling,,"{""C"": 50.0, ""epsilon"": 10.0, ""gamma"": ""scale""}",15.1641,19.3815,6176.0348,727.4482,39.3431,1.4744,53.0452,2.4889
+svr feature_set=trend,svr,115,trend,,"{""C"": 50.0, ""epsilon"": 10.0, ""gamma"": ""scale""}",15.0333,18.9500,5504.6244,648.3656,39.0908,1.1200,53.1581,2.2615

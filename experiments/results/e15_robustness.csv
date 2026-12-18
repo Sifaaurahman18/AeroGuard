@@ -1,0 +1,11 @@
+run,case,mae,rmse,nasa_score,nasa_per_100
+clean,clean,10.3179,14.2481,305.1285,305.1285
+noise 0.1 std,noise 0.1 std,10.4482,14.3099,303.8223,303.8223
+noise 0.25 std,noise 0.25 std,10.4266,14.5360,314.2088,314.2088
+noise 0.5 std,noise 0.5 std,12.0047,16.4200,388.3875,388.3875
+only last 30 cycles,only last 30 cycles,15.5861,20.8592,1315.6713,1315.6713
+only last 10 cycles,only last 10 cycles,20.8814,28.2015,12241.6571,12241.6571
+only last 1 cycles,only last 1 cycles,19.8453,26.0662,4035.7316,4035.7316
+sensor_4 stuck at first value,sensor_4 stuck at first value,12.5221,15.9219,383.5227,383.5227
+sensor_11 stuck at first value,sensor_11 stuck at first value,12.7131,16.0193,457.7846,457.7846
+sensor_12 stuck at first value,sensor_12 stuck at first value,12.9849,15.7398,384.4486,384.4486

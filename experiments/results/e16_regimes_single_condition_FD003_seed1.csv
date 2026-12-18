@@ -1,0 +1,2 @@
+run,regime,training,seed,validated_on,config,mae,rmse,nasa_score,nasa_per_100
+single_condition FD003 seed 1 on FD003,single_condition,FD003,1,FD003,"{""hidden"": 32, ""window"": 50, ""cap"": 125}",15.1413,20.5552,10051.3386,1329.5421

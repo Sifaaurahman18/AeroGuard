@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data: raw and processed datasets are never committed (see README for download)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.zip
+
+# Build outputs
+build/
+dist/
+
+# Experiment tracking and model artifacts (regenerated locally)
+mlruns/
+mlartifacts/
+models/*.pkl
+models/*.pt
+models/*.json
+
+# OS / editor
+.DS_Store
+.vscode/
+mlflow.db
+experiments/logs/
+models/*.joblib

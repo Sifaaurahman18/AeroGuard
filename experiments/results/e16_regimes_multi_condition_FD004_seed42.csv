@@ -1,0 +1,2 @@
+run,regime,training,seed,validated_on,config,mae,rmse,nasa_score,nasa_per_100
+multi_condition FD004 seed 42 on FD004,multi_condition,FD004,42,FD004,"{""hidden"": 32, ""window"": 50, ""cap"": 125}",13.1716,17.6568,18500.1239,985.6219

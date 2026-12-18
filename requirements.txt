@@ -1,0 +1,17 @@
+# Runtime dependencies for the prediction engine, API and dashboard (pip).
+# Works on Linux, Windows and Apple Silicon macOS with Python 3.12.
+# Intel macOS has no PyTorch 2.15 wheels: use environment.yml (conda-forge) there.
+# Training and research tools (XGBoost, SHAP, MLflow, Jupyter) are in environment.yml.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+scipy==1.18.1
+joblib==1.6.0
+fastapi==0.168.1
+uvicorn==0.58.0
+python-multipart==0.0.35
+streamlit==1.68.0
+altair==6.4.0
+.

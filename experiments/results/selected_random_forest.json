@@ -1,0 +1,10 @@
+{
+  "params": {
+    "min_samples_leaf": 5,
+    "max_features": "sqrt"
+  },
+  "cap": 115,
+  "feature_set": "trend",
+  "top_k": null,
+  "cv_rmse": 18.96345624520365
+}

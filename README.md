@@ -3,7 +3,7 @@
 [![Open in Colab](https://img.shields.io/badge/Open%20in-Colab-38d6ee?style=for-the-badge&logo=googlecolab&logoColor=white&labelColor=0c1f38)](https://colab.research.google.com/github/Sifaaurahman18/AeroGuard/blob/main/notebooks/AeroGuard_Colab.ipynb)
 ![Python](https://img.shields.io/badge/python-3.10%2B-38d6ee?style=for-the-badge&logo=python&logoColor=white&labelColor=0c1f38)
 ![PyTorch](https://img.shields.io/badge/PyTorch-CPU-38d6ee?style=for-the-badge&logo=pytorch&logoColor=white&labelColor=0c1f38)
-[![License](https://img.shields.io/badge/license-MIT-38d6ee?style=for-the-badge&labelColor=0c1f38)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-38d6ee?style=for-the-badge&labelColor=0c1f38)](https://github.com/Sifaaurahman18/AeroGuard/blob/main/LICENSE)
 
 **AeroGuard estimates how many operating cycles a turbofan engine has left before failure**, from
 its sensor history, and says how sure it is with a 90% prediction interval. It ships as a Python
@@ -35,7 +35,7 @@ own file, and reproduces the test results below.
 **On your machine:**
 
 ```bash
-pip install "aeroguard @ git+https://github.com/Sifaaurahman18/AeroGuard.git"
+pip install aeroguard
 ```
 
 ```python
@@ -68,7 +68,7 @@ Engine 2 is FD001 test engine 20. Its true remaining life, from NASA's answer fi
 **Input format:** one row per engine per cycle, 26 numbers: `unit_id, cycle, setting_1..3,
 sensor_1..21`. Accepted as a C-MAPSS text file (space separated, no header) or a CSV with these
 column names. Cycles must be consecutive per engine. Samples:
-[src/aeroguard/assets/samples/](src/aeroguard/assets/samples/).
+[src/aeroguard/assets/samples/](https://github.com/Sifaaurahman18/AeroGuard/tree/main/src/aeroguard/assets/samples/).
 
 Optional extras: `[app]` dashboard, `[api]` REST API, `[plot]` Matplotlib, `[test]` pytest.
 Intel Macs have no recent PyTorch pip wheels: use `conda env create -f environment.yml` there.
@@ -81,7 +81,7 @@ pip install -r requirements.txt
 streamlit run app/streamlit_app.py
 ```
 
-<img src="docs/assets/dashboard.png" alt="AeroGuard dashboard: fleet table with predictions and intervals, and the predicted RUL of the most urgent engine over its life" width="100%">
+<img src="https://raw.githubusercontent.com/Sifaaurahman18/AeroGuard/main/docs/assets/dashboard.png" alt="AeroGuard dashboard: fleet table with predictions and intervals, and the predicted RUL of the most urgent engine over its life" width="100%">
 
 Load the sample data or upload a file. The dashboard shows a fleet table you can download as CSV,
 flags engines whose lower bound falls below a threshold you choose, and opens on the most urgent
@@ -114,7 +114,7 @@ Response for FD001 test engine 20 (184 cycles sent, values rounded):
 Invalid input is rejected with HTTP 422 and a reason, for example
 `expected 26 columns, found 3` or `cycles must be consecutive, without duplicates, per engine`.
 Uploads are limited to 20 MB. The API has no authentication: see the
-[deployment guide](docs/deployment.md) before exposing it.
+[deployment guide](https://github.com/Sifaaurahman18/AeroGuard/blob/main/docs/deployment.md) before exposing it.
 
 The same predictions are available from the terminal:
 `python scripts/predict.py src/aeroguard/assets/samples/sample_mixed.csv`.
@@ -160,10 +160,10 @@ column is optimistic; on held-out training engines it was 0.89 and 0.91.
 <details>
 <summary><b>More plots</b>: errors, engine trajectories, sensor importance, SHAP</summary>
 
-![Errors of the FD001 research model](docs/figures/final_errors.png)
-![Predictions over engine life](docs/figures/engine_predictions.png)
-![Sensor importance](docs/figures/sensor_importance.png)
-![SHAP values for XGBoost](docs/figures/shap_xgboost.png)
+![Errors of the FD001 research model](https://raw.githubusercontent.com/Sifaaurahman18/AeroGuard/main/docs/figures/final_errors.png)
+![Predictions over engine life](https://raw.githubusercontent.com/Sifaaurahman18/AeroGuard/main/docs/figures/engine_predictions.png)
+![Sensor importance](https://raw.githubusercontent.com/Sifaaurahman18/AeroGuard/main/docs/figures/sensor_importance.png)
+![SHAP values for XGBoost](https://raw.githubusercontent.com/Sifaaurahman18/AeroGuard/main/docs/figures/shap_xgboost.png)
 
 </details>
 
@@ -249,9 +249,9 @@ Seeds are fixed; small numerical differences are possible across machines.
 
 </details>
 
-Documentation: [experiment log E01 to E17](docs/experiments.md) ·
-[all result tables](docs/results.md) · [technical decisions](docs/decisions.md) ·
-[dataset](docs/dataset.md) · [deployment](docs/deployment.md) · [changelog](CHANGELOG.md)
+Documentation: [experiment log E01 to E17](https://github.com/Sifaaurahman18/AeroGuard/blob/main/docs/experiments.md) ·
+[all result tables](https://github.com/Sifaaurahman18/AeroGuard/blob/main/docs/results.md) · [technical decisions](https://github.com/Sifaaurahman18/AeroGuard/blob/main/docs/decisions.md) ·
+[dataset](https://github.com/Sifaaurahman18/AeroGuard/blob/main/docs/dataset.md) · [deployment](https://github.com/Sifaaurahman18/AeroGuard/blob/main/docs/deployment.md) · [changelog](https://github.com/Sifaaurahman18/AeroGuard/blob/main/CHANGELOG.md)
 
 ## Limitations
 
@@ -263,7 +263,7 @@ Documentation: [experiment log E01 to E17](docs/experiments.md) ·
 
 ## License and citation
 
-Code and trained model files: [MIT License](LICENSE), Copyright (c) 2026 Sifa Aurahman.
+Code and trained model files: [MIT License](https://github.com/Sifaaurahman18/AeroGuard/blob/main/LICENSE), Copyright (c) 2026 Sifa Aurahman.
 
 The models were trained on, and the samples are taken from, NASA C-MAPSS (CC-BY-4.0), via
 <https://zenodo.org/records/15346912>. Please cite it when you use or redistribute them:

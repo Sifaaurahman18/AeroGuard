@@ -90,11 +90,15 @@ st.dataframe(
     predictions.round(1),
     hide_index=True,
     column_config={
+        "unit_id": "Engine",
         "predicted_rul": "Predicted RUL",
         "lower": "Lower bound (90%)",
         "upper": "Upper bound (90%)",
         "cycle": "Last cycle",
         "early_life": "Early life",
+        "warning": "Warning",
+        "regime": "Model",
+        "flagged": "Flagged",
     },
 )
 if predictions["early_life"].any():
@@ -108,7 +112,9 @@ st.download_button(
 )
 
 st.subheader("Engine detail")
-unit = st.selectbox("Engine", predictions["unit_id"])
+# Open on the most urgent engine: the one with the lowest predicted RUL.
+most_urgent = int(predictions["predicted_rul"].to_numpy().argmin())
+unit = st.selectbox("Engine", predictions["unit_id"], index=most_urgent)
 engine_regime = predictions.set_index("unit_id").loc[unit, "regime"]
 trajectory = service.trajectory(frame, unit, engine_regime)
 band = (

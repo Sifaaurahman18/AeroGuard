@@ -1,57 +1,48 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Sifaaurahman18/AeroGuard/main/docs/assets/hero.svg" alt="AeroGuard: the predicted remaining useful life of a simulated turbofan test engine draws itself with its 90% interval" width="100%">
-</p>
+<img src="https://raw.githubusercontent.com/Sifaaurahman18/AeroGuard/main/docs/assets/hero.svg" alt="AeroGuard: the predicted remaining useful life of a simulated turbofan test engine draws itself with its 90% interval" width="100%">
 
-<p align="center">
-  <a href="https://colab.research.google.com/github/Sifaaurahman18/AeroGuard/blob/main/notebooks/AeroGuard_Colab.ipynb"><img src="https://img.shields.io/badge/Colab-open%20notebook-38d6ee?style=flat-square&labelColor=071426&logo=googlecolab&logoColor=38d6ee" alt="Open in Colab"></a>
-  <img src="https://img.shields.io/badge/python-%E2%89%A53.10-38d6ee?style=flat-square&labelColor=071426" alt="Python 3.10 or newer">
-  <img src="https://img.shields.io/badge/PyTorch-CPU%20only-38d6ee?style=flat-square&labelColor=071426" alt="PyTorch, CPU only">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-38d6ee?style=flat-square&labelColor=071426" alt="MIT license"></a>
-</p>
+[![Open in Colab](https://img.shields.io/badge/Open%20in-Colab-38d6ee?style=for-the-badge&logo=googlecolab&logoColor=white&labelColor=0c1f38)](https://colab.research.google.com/github/Sifaaurahman18/AeroGuard/blob/main/notebooks/AeroGuard_Colab.ipynb)
+![Python](https://img.shields.io/badge/python-3.10%2B-38d6ee?style=for-the-badge&logo=python&logoColor=white&labelColor=0c1f38)
+![PyTorch](https://img.shields.io/badge/PyTorch-CPU-38d6ee?style=for-the-badge&logo=pytorch&logoColor=white&labelColor=0c1f38)
+[![License](https://img.shields.io/badge/license-MIT-38d6ee?style=for-the-badge&labelColor=0c1f38)](LICENSE)
 
-<p align="center">
-  <b>How many cycles does this engine have left?</b><br>
-  Give AeroGuard an engine's sensor history and get its Remaining Useful Life with a 90% prediction interval.
-</p>
+**AeroGuard estimates how many operating cycles a turbofan engine has left before failure**, from
+its sensor history, and says how sure it is with a 90% prediction interval. It ships as a Python
+package with trained models, a Colab notebook, a web dashboard and a REST API, together with the
+full research pipeline that produced the models.
 
-<p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#results">Results</a> ·
-  <a href="#dashboard-and-api">Dashboard and API</a> ·
-  <a href="docs/experiments.md">Experiment log</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
-</p>
+> [!WARNING]
+> Trained on **NASA C-MAPSS, a simulated dataset**, not real flight data. For research and
+> education only; not certified or suitable for real maintenance decisions.
 
----
+| | |
+|---|---|
+| **13.1 cycles** | test RMSE on FD001 and FD003 (single operating condition) |
+| **4 of 4** | NASA test sets supported, model chosen automatically per engine |
+| **0.89 to 0.91** | interval coverage on held-out engines, nominal 0.90 |
+| **310 kB** | both trained models, pickle-free, CPU only |
 
-**AeroGuard** is a predictive-maintenance project on multivariate time series: a Python package
-with trained models, a Colab notebook, a web dashboard, a REST API, and the research pipeline
-that produced them.
+**Contents:** [Quick start](#quick-start) · [Dashboard](#dashboard) · [REST API](#rest-api) ·
+[How it works](#how-it-works) · [Results](#results) · [Model card](#model-card) ·
+[Engineering](#engineering) · [Project structure](#project-structure) ·
+[Reproduce](#reproduce-the-research) · [License](#license-and-citation)
 
-> **Simulated data, research and education only.** The models are trained on NASA C-MAPSS, which
-> is produced by an engine simulator. It is not flight telemetry. Nothing here is certified or
-> suitable for real maintenance decisions.
+## Quick start
 
-## Installation
+**In the browser:** open the [Colab notebook](https://colab.research.google.com/github/Sifaaurahman18/AeroGuard/blob/main/notebooks/AeroGuard_Colab.ipynb)
+and choose **Runtime > Run all**. It installs AeroGuard, predicts on sample engines, accepts your
+own file, and reproduces the test results below.
+
+**On your machine:**
 
 ```bash
 pip install "aeroguard @ git+https://github.com/Sifaaurahman18/AeroGuard.git"
 ```
 
-The trained models and sample data are inside the package, so no training or dataset download is
-needed. Optional extras: `[app]` dashboard, `[api]` REST API, `[plot]` Matplotlib, `[test]` tests.
-
-No local setup: [open the notebook in Colab](https://colab.research.google.com/github/Sifaaurahman18/AeroGuard/blob/main/notebooks/AeroGuard_Colab.ipynb)
-and choose **Runtime > Run all**.
-
-## Quick start
-
 ```python
 import aeroguard
 
-service = aeroguard.load()  # models shipped with the package
-engines = aeroguard.load_sample("mixed")  # or aeroguard.read_file("my_engines.csv")
+service = aeroguard.load()  # the two trained models inside the package
+engines = aeroguard.load_sample("mixed")  # 8 official test engines; or aeroguard.read_file(path)
 service.predict(engines)
 ```
 
@@ -64,87 +55,167 @@ service.predict(engines)
        8    266           15.5    5.8   24.5       False   multi_condition
 ```
 
-| Field | Meaning |
+Engine 2 is FD001 test engine 20. Its true remaining life, from NASA's answer file, is 16 cycles.
+
+| Output | Meaning |
 |---|---|
-| `predicted_rul` | Predicted remaining operating cycles |
+| `predicted_rul` | Predicted remaining operating cycles at the last observed cycle |
 | `lower`, `upper` | 90% prediction interval |
-| `early_life` | Prediction of 100 or more: little wear visible yet, the real RUL can be much longer |
-| `regime` | Which model was used, chosen automatically per engine |
+| `early_life` | Prediction of 100 or more: little wear visible yet, the real RUL may be much longer |
+| `regime` | Model used, chosen per engine from its operating settings |
 | `warning` | Sensors outside the range seen in training |
 
-**Input:** one row per engine per cycle with 26 numbers (`unit_id, cycle, setting_1..3,
-sensor_1..21`), as a C-MAPSS text file or a CSV with those column names. Cycles must be
-consecutive. Examples: [src/aeroguard/assets/samples/](src/aeroguard/assets/samples/).
+**Input format:** one row per engine per cycle, 26 numbers: `unit_id, cycle, setting_1..3,
+sensor_1..21`. Accepted as a C-MAPSS text file (space separated, no header) or a CSV with these
+column names. Cycles must be consecutive per engine. Samples:
+[src/aeroguard/assets/samples/](src/aeroguard/assets/samples/).
+
+Optional extras: `[app]` dashboard, `[api]` REST API, `[plot]` Matplotlib, `[test]` pytest.
+Intel Macs have no recent PyTorch pip wheels: use `conda env create -f environment.yml` there.
+
+## Dashboard
+
+```bash
+git clone https://github.com/Sifaaurahman18/AeroGuard.git && cd AeroGuard
+pip install -r requirements.txt
+streamlit run app/streamlit_app.py
+```
+
+<img src="docs/assets/dashboard.png" alt="AeroGuard dashboard: fleet table with predictions and intervals, and the predicted RUL of the most urgent engine over its life" width="100%">
+
+Load the sample data or upload a file. The dashboard shows a fleet table you can download as CSV,
+flags engines whose lower bound falls below a threshold you choose, and opens on the most urgent
+engine with its predicted RUL over time and its sensor trends.
+
+## REST API
+
+```bash
+uvicorn api.main:app --port 8000      # interactive docs: http://127.0.0.1:8000/docs
+```
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/health` | Status and loaded models |
+| `GET` | `/models` | Model metadata, validation metrics, library versions |
+| `POST` | `/predict` | JSON body `{"observations": [...], "regime": "auto"}` |
+| `POST` | `/predict/file` | Upload a `.txt` or `.csv` file |
+
+```bash
+curl -F "file=@src/aeroguard/assets/samples/sample_fd001.csv" http://127.0.0.1:8000/predict/file
+```
+
+Response for FD001 test engine 20 (184 cycles sent, values rounded):
+
+```json
+{"unit_id": 20, "cycle": 184, "predicted_rul": 15.8, "lower": 7.1, "upper": 23.9,
+ "regime": "single_condition", "early_life": false, "warning": ""}
+```
+
+Invalid input is rejected with HTTP 422 and a reason, for example
+`expected 26 columns, found 3` or `cycles must be consecutive, without duplicates, per engine`.
+Uploads are limited to 20 MB. The API has no authentication: see the
+[deployment guide](docs/deployment.md) before exposing it.
+
+The same predictions are available from the terminal:
+`python scripts/predict.py src/aeroguard/assets/samples/sample_mixed.csv`.
 
 ## How it works
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Sifaaurahman18/AeroGuard/main/docs/assets/pipeline.svg" alt="Sensor history is validated, routed to a single-condition or multi-condition LSTM ensemble, and returned with a conformal interval" width="100%">
-</p>
+<img src="https://raw.githubusercontent.com/Sifaaurahman18/AeroGuard/main/docs/assets/pipeline.svg" alt="Sensor history is validated, routed to a single-condition or multi-condition LSTM ensemble, and returned with a conformal interval" width="100%">
 
-- **Routing:** an engine that ever leaves the sea-level operating condition goes to the
-  multi-condition model. The rule separates all 1,416 engines of C-MAPSS correctly.
-- **Models:** per regime, five LSTMs trained with different seeds and averaged, because a single
-  LSTM varied from 15.3 to 20.0 RMSE between seeds in cross-validation.
-- **No leakage:** engine-grouped validation, preprocessing fitted on training engines only, and
-  features that use only current and past cycles (unit tested).
-- **Uncertainty:** conformal intervals from out-of-fold errors, wider early in an engine's life
-  and narrow close to failure.
+1. **Validation.** Columns, numeric values, missing values and gaps in the cycle count are checked
+   before anything reaches a model.
+2. **Routing.** An engine that ever leaves the sea-level operating condition goes to the
+   multi-condition model. This rule separates all 1,416 engines in C-MAPSS without error.
+3. **Prediction.** Each model is five LSTMs, trained with different random seeds and averaged. A
+   single LSTM ranged from 15.3 to 20.0 RMSE across seeds in cross-validation; averaging removes
+   that luck. Sensors are normalised per operating condition, and each prediction uses only the
+   current and earlier cycles.
+4. **Interval.** Split conformal prediction on out-of-fold errors, with separate lower and upper
+   bounds for three ranges of predicted RUL: about ±9 cycles near failure, much wider early in life.
+
+Each model is trained on both fault modes of its regime (FD001+FD003, FD002+FD004). In
+cross-validation these pooled models beat single-subset models on all four subsets.
 
 ## Results
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Sifaaurahman18/AeroGuard/main/docs/assets/results.svg" alt="Test RMSE on FD001: LSTM ensemble 13.12, single LSTM 14.25, SVR 16.47, XGBoost 16.57, random forest 16.88, linear regression 18.86" width="100%">
-</p>
+<img src="https://raw.githubusercontent.com/Sifaaurahman18/AeroGuard/main/docs/assets/results.svg" alt="FD001 test RMSE: LSTM ensemble 13.12, single LSTM 14.25, SVR 16.47, XGBoost 16.57, random forest 16.88, linear regression 18.86" width="100%">
 
-A mean-value baseline scores 43.07. Deployed models on all four official NASA test sets:
+Five model families were compared on FD001 with the same engine-grouped cross-validation; a
+mean-value baseline scores 43.07. Every choice was made on training data, and the official test
+sets were scored afterwards. Deployed models on all four official test sets:
 
-| Test set | Conditions | Fault modes | RMSE | MAE | RMSE, true RUL <= 150 | Interval coverage |
-|---|---|---|---|---|---|---|
-| FD001 | 1 | 1 | 13.12 | 9.72 | 13.12 | 0.96 |
-| FD003 | 1 | 2 | 13.09 | 9.02 | 13.09 | 0.94 |
-| FD002 | 6 | 1 | 24.71 | 15.68 | 13.62 | 0.93 |
-| FD004 | 6 | 2 | 24.32 | 16.13 | 13.46 | 0.94 |
+| Test set | Conditions | Fault modes | Engines | RMSE | MAE | RMSE, true RUL ≤ 150 | Interval coverage |
+|---|---|---|---|---|---|---|---|
+| FD001 | 1 | 1 | 100 | 13.12 | 9.72 | 13.12 | 0.96 |
+| FD003 | 1 | 2 | 100 | 13.09 | 9.02 | 13.09 | 0.94 |
+| FD002 | 6 | 1 | 259 | 24.71 | 15.68 | 13.62 | 0.93 |
+| FD004 | 6 | 2 | 248 | 24.32 | 16.13 | 13.46 | 0.94 |
 
-The FD002/FD004 gap comes from engines with more than 150 remaining cycles, which the model
-underestimates by design. The interval method was revised after seeing test results, so the
-coverage column is not unbiased; on held-out training engines it was 0.89 and 0.91 for a nominal
-0.90. Details: [experiment E17](docs/experiments.md#e17-deployable-models).
+**Read with care.** The FD002/FD004 gap comes from 78 engines with more than 150 cycles left,
+which the model underestimates by about 50 cycles by design. Below 150 cycles all four sets are at
+13.1 to 13.6. The interval method was revised after the first test results, so the coverage
+column is optimistic; on held-out training engines it was 0.89 and 0.91.
 
 <details>
 <summary><b>More plots</b>: errors, engine trajectories, sensor importance, SHAP</summary>
 
-![Errors of the FD001 model](docs/figures/final_errors.png)
+![Errors of the FD001 research model](docs/figures/final_errors.png)
 ![Predictions over engine life](docs/figures/engine_predictions.png)
 ![Sensor importance](docs/figures/sensor_importance.png)
 ![SHAP values for XGBoost](docs/figures/shap_xgboost.png)
 
 </details>
 
-## Dashboard and API
+## Model card
 
-```bash
-git clone https://github.com/Sifaaurahman18/AeroGuard.git && cd AeroGuard
-pip install -r requirements.txt
-
-streamlit run app/streamlit_app.py          # dashboard
-uvicorn api.main:app --port 8000            # API, docs at http://127.0.0.1:8000/docs
-python scripts/predict.py src/aeroguard/assets/samples/sample_mixed.csv
-```
-
-| Endpoint | Purpose |
+| | |
 |---|---|
-| `GET /health`, `GET /models` | Status and model metadata |
-| `POST /predict` | JSON observations |
-| `POST /predict/file` | Upload a `.txt` or `.csv` file |
+| **Task** | Regression of Remaining Useful Life, in operating cycles, with a 90% interval |
+| **Intended use** | Learning, teaching and benchmarking predictive maintenance methods |
+| **Out of scope** | Any decision about a real engine or aircraft |
+| **Training data** | C-MAPSS training trajectories, 709 engines run to failure (simulated) |
+| **Architecture** | Per regime, an average of 5 one-layer LSTMs (32 units, 50-cycle window) |
+| **Target** | `failure cycle - current cycle`, clipped at 125 during training |
+| **Evaluation** | 5-fold engine-grouped cross-validation, then the official NASA test sets once |
+| **Known weaknesses** | Long remaining lives underestimated; short histories less accurate (FD001 RMSE 28.2 with 10 cycles); trained only on C-MAPSS sensors and fault modes |
 
-Intel macOS has no recent PyTorch pip wheels: use `conda env create -f environment.yml`, then
-`pip install -e . --no-deps`. Hosting: [deployment guide](docs/deployment.md).
+## Engineering
+
+- **No data leakage.** Engine-grouped folds; scalers fitted on training engines only; tests check
+  that features and sequence windows never use future cycles or other engines.
+- **Tested.** 53 automated tests: data parsing, labels, features, folds, metrics, intervals,
+  model files, routing, input validation, API and dashboard.
+- **Portable models.** Stored as JSON plus NumPy arrays and loaded without pickle, so a model file
+  cannot run code. Predictions are identical to the trained objects on all 104,897 test rows.
+- **Checked on two environments.** The development versions, and the oldest supported ones
+  installed from the wheel (numpy 1.26, pandas 2.2, scikit-learn 1.6, PyTorch 2.4): predictions
+  agree within 0.000004 cycles.
+- **Reproducible.** Fixed seeds, every result table generated from files, 17 documented
+  experiments with objective, hypothesis, method, results and limitations.
+
+## Project structure
+
+```text
+src/aeroguard/          installable package
+  assets/               trained models (model.json + weights.npz) and sample data
+  data/                 C-MAPSS loading, validation and download
+  features/             RUL labels, per-condition normalisation, causal features
+  models/               classical pipeline, LSTM, ensembles
+  evaluation/           metrics, engine-grouped validation, conformal intervals
+  inference/            routing service, input checks, portable model files
+api/                    FastAPI application
+app/                    Streamlit dashboard
+notebooks/              Colab notebook and data exploration
+scripts/                experiments E01 to E17, model building, figures
+tests/                  pytest suite
+docs/                   experiment log, results, decisions, dataset, deployment
+```
 
 ## Reproduce the research
 
 <details>
-<summary>Full pipeline (CPU only, several hours on a dual-core laptop)</summary>
+<summary>Full pipeline: CPU only, several hours on a dual-core laptop</summary>
 
 ```bash
 conda env create -f environment.yml && conda activate aeroguard && pip install -e . --no-deps
@@ -178,24 +249,25 @@ Seeds are fixed; small numerical differences are possible across machines.
 
 </details>
 
-Documentation: [experiments E01 to E17](docs/experiments.md) ·
-[result tables](docs/results.md) · [technical decisions](docs/decisions.md) ·
-[dataset](docs/dataset.md)
+Documentation: [experiment log E01 to E17](docs/experiments.md) ·
+[all result tables](docs/results.md) · [technical decisions](docs/decisions.md) ·
+[dataset](docs/dataset.md) · [deployment](docs/deployment.md) · [changelog](CHANGELOG.md)
 
 ## Limitations
 
-- Simulated data only; real engines differ in sensors, noise, maintenance and failure modes.
+- Simulated data only: real engines differ in sensors, noise, maintenance and failure modes.
 - Remaining lives above about 125 cycles are underestimated; such predictions are flagged.
-- Accuracy drops with short histories (FD001 test RMSE 28.2 with only 10 cycles).
 - Hyperparameters were tuned on FD001 only, with small grids.
-- No research novelty is claimed; no literature review has been carried out.
+- The Colab notebook has been executed end to end locally, not yet on Colab itself.
+- No research novelty is claimed: no literature review has been carried out.
 
-## License and data
+## License and citation
 
-Code and trained model files: [MIT License](LICENSE), Copyright (c) 2026 Sifa Aurahman. The
-software comes without warranty.
+Code and trained model files: [MIT License](LICENSE), Copyright (c) 2026 Sifa Aurahman.
 
-Data: NASA Prognostics Center of Excellence, C-MAPSS, via
-<https://zenodo.org/records/15346912> (CC-BY-4.0). Keep this citation when redistributing:
-A. Saxena, K. Goebel, D. Simon, and N. Eklund, "Damage Propagation Modeling for Aircraft Engine
-Run-to-Failure Simulation", PHM08, Denver, CO, 2008.
+The models were trained on, and the samples are taken from, NASA C-MAPSS (CC-BY-4.0), via
+<https://zenodo.org/records/15346912>. Please cite it when you use or redistribute them:
+
+> A. Saxena, K. Goebel, D. Simon, and N. Eklund, "Damage Propagation Modeling for Aircraft
+> Engine Run-to-Failure Simulation", Proc. 1st International Conference on Prognostics and Health
+> Management (PHM08), Denver, CO, 2008.

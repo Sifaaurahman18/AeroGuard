@@ -11,6 +11,7 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 - Pickle-free model format (`model.json` + `weights.npz`).
 - Python dataset downloader `python -m aeroguard.data.download` with resume and checksum check.
 - MIT license.
+- Dashboard opens on the most urgent engine, with readable column names and a dark theme.
 - Animated README graphics, generated from real model output by `scripts/build_readme_assets.py`.
 
 ### Changed

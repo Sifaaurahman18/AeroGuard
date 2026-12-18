@@ -25,10 +25,9 @@ text { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; 
 <text x="58" y="262" font-size="14.5" class="muted">Remaining Useful Life · LSTM ensembles ·
   90% prediction intervals</text>
 <rect x="58" y="296" width="548" height="46" rx="9" fill="#0c1f38" stroke="#17324f"/>
-<text x="76" y="325" font-size="13.5" class="mono" textLength="478"
-  lengthAdjust="spacingAndGlyphs"><tspan fill="#ffb547">$</tspan> pip install
-  git+https://github.com/Sifaaurahman18/AeroGuard.git</text>
-<rect class="blink" x="566" y="310" width="8" height="18" fill="#38d6ee"/>
+<text x="76" y="325" font-size="13.5" class="mono" textLength="236"
+  lengthAdjust="spacingAndGlyphs"><tspan fill="#ffb547">$</tspan> pip install aeroguard==0.2.0</text>
+<rect class="blink" x="321" y="310" width="8" height="18" fill="#38d6ee"/>
 
 <rect x="622" y="34" width="548" height="352" rx="14" fill="#0c1f38" stroke="#17324f"/>
 <text x="645" y="64" font-size="14" font-weight="600">Test engine · remaining cycles</text>

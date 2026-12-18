@@ -31,15 +31,15 @@ Predict how many operating cycles a turbofan engine has left, with a 90% predict
 > **Simulated data, research and education only.** The models are trained on NASA C-MAPSS,
 > produced by an engine simulator. Not for real maintenance decisions.
 
-This notebook installs AeroGuard from GitHub (about a minute), predicts on sample engines,
+This notebook installs AeroGuard from PyPI (about a minute), predicts on sample engines,
 lets you upload your own file, and reproduces the official test results. A CPU runtime is
 enough; no GPU and no API key are needed."""
 
-INSTALL = f"""\
+INSTALL = """\
 import importlib.util
 
 if importlib.util.find_spec("aeroguard") is None:
-    %pip install -q "aeroguard[plot] @ git+{REPO}.git\""""
+    %pip install -q "aeroguard[plot]\""""
 
 LOAD = """\
 import aeroguard

@@ -101,6 +101,8 @@ def hero() -> str:
 .blink { animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 """
+    command = f"pip install aeroguard=={aeroguard.__version__}"
+    width = round(7.85 * (len(command) + 2))  # +2 for the "$ " prompt
     body = f"""
 {grid}
 {turbofan(120, 118, 62)}
@@ -110,10 +112,9 @@ def hero() -> str:
 <text x="58" y="262" font-size="14.5" class="muted">Remaining Useful Life · LSTM ensembles ·
   90% prediction intervals</text>
 <rect x="58" y="296" width="548" height="46" rx="9" fill="{PANEL}" stroke="{GRID}"/>
-<text x="76" y="325" font-size="13.5" class="mono" textLength="478"
-  lengthAdjust="spacingAndGlyphs"><tspan fill="{AMBER}">$</tspan> pip install
-  git+https://github.com/Sifaaurahman18/AeroGuard.git</text>
-<rect class="blink" x="566" y="310" width="8" height="18" fill="{CYAN}"/>
+<text x="76" y="325" font-size="13.5" class="mono" textLength="{width}"
+  lengthAdjust="spacingAndGlyphs"><tspan fill="{AMBER}">$</tspan> {command}</text>
+<rect class="blink" x="{76 + width + 9}" y="310" width="8" height="18" fill="{CYAN}"/>
 
 <rect x="622" y="34" width="548" height="352" rx="14" fill="{PANEL}" stroke="{GRID}"/>
 <text x="645" y="64" font-size="14" font-weight="600">Test engine · remaining cycles</text>
